@@ -26,22 +26,8 @@ initialArray=[9820,9822,9821,9819,9818,9821,9822,9820,
 0,0,0,0,0,0,0,0,
 9817,9817,9817,9817,9817,9817,9817,9817,
 9814,9816,9815,9813,9812,9815,9816,9814]
-previouslyChangedArray=[9820,9822,9821,9819,9818,9821,9822,9820,
-9823,9823,9823,9823,9823,9823,9823,9823,
-0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,
-9817,9817,9817,9817,9817,9817,9817,9817,
-9814,9816,9815,9813,9812,9815,9816,9814]
-playerChangedArray=[9820,9822,9821,9819,9818,9821,9822,9820,
-9823,9823,9823,9823,9823,9823,9823,9823,
-0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,
-0,0,0,0,9817,0,0,0,
-9817,9817,9817,9817,0,9817,9817,9817,
-9814,9816,9815,9813,9812,9815,9816,9814]
+previouslyChangedArray=7204783577dpreviouslyChangedArray
+playerChangedArray=9353792374playerChangedArray
 this is the application of chess game created using python language 
 and you are the black color side and now this is you turn but 
 incase the white player has stepped wrong move then your task is to give 
@@ -74,9 +60,19 @@ so now please everytime give your response properly as python list
 so that inside python program your response list can be converted into list using eval function
 and please give the full list response and no need for keeping the variable and any other message along with the list 
 means your reponse should have only one list directly
-and that list should have only integers"""
-result=llm.invoke(message)
-print(eval(result.content))
+and that list should have only integers and incase you are moving ones 
+postion please make sure the from where you moved that one must be 
+replaced with zero integer and you can take the refernce how to make your response based on
+how my playerChangedArray changes from previouslyChangedArray"""
+def geminiresponse(previouslyChangedArray,playerChangedArray):
+    message2=message.replace("7204783577dpreviouslyChangedArray",str(previouslyChangedArray))
+    message2=message2.replace("9353792374playerChangedArray",str(playerChangedArray))
+    response=llm.invoke(message2)
+    response=eval(response.content)
+    print(response)
+    print(message2)
+    return response
+#print(eval(result.content))
 #some raw rules are=
 #person move checking
 #checking dependedent moves like getting new queen 
