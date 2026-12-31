@@ -81,6 +81,7 @@ def main():
         if buttons!=previousbuttons or initialplaygroundflag or indexvalues==holdingplace or holdingtime:
             newcolor=colorplace[indexvalues]
             button=Button(root,text=chr(string[indexvalues]),relief="raised",bg=newcolor,font=("comic sans ms",50,"bold"),fg="white",command=lambda params=indexvalues:change(params)).place(x=coordinates[indexvalues][0],y=coordinates[indexvalues][1],height=80,width=80)
+            #root is not rendering until full function body completes execution in tkinter
     initialplaygroundflag=False
     holdingtime=False
 main()
